@@ -122,6 +122,11 @@
                 <artifactId>wechatpay-apache-httpclient</artifactId>
                 <version>0.4.8</version>
             </dependency>
+            <dependency>
+                <groupId>commons-codec</groupId>
+                <artifactId>commons-codec</artifactId>
+                <version>1.15</version> <!-- 推荐使用1.15及以上版本 -->
+            </dependency>
         </dependencies>
     </dependencyManagement>
 </project>
