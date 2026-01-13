@@ -43,11 +43,11 @@ public class CategoryServiceImpl implements CategoryService {
         //拷贝
         BeanUtils.copyProperties(categoryDTO, category);
         //设置默认
-       category.setStatus(StatusConstant.DISABLE);
-       category.setCreateTime(java.time.LocalDateTime.now());
-       category.setUpdateTime(java.time.LocalDateTime.now());
-       category.setCreateUser(BaseContext.getCurrentId());
-       category.setUpdateUser(BaseContext.getCurrentId());
+         category.setStatus(StatusConstant.DISABLE);
+//       category.setCreateTime(java.time.LocalDateTime.now());
+//       category.setUpdateTime(java.time.LocalDateTime.now());
+//       category.setCreateUser(BaseContext.getCurrentId());
+//       category.setUpdateUser(BaseContext.getCurrentId());
         categoryMapper.insert(category);
     }
 
@@ -76,8 +76,8 @@ public class CategoryServiceImpl implements CategoryService {
     public void update(CategoryDTO categoryDTO) {
         Category category = new Category();
         BeanUtils.copyProperties(categoryDTO, category);
-        category.setUpdateTime(java.time.LocalDateTime.now());
-        category.setUpdateUser(BaseContext.getCurrentId());
+//        category.setUpdateTime(java.time.LocalDateTime.now());
+//        category.setUpdateUser(BaseContext.getCurrentId());
         categoryMapper.update(category);
     }
 
