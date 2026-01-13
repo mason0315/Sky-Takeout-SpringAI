@@ -19,4 +19,7 @@ public interface EmployeeService {
     void save(EmployeeDTO employeeLoginDTO);
 
     PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
+
+    void startOrStop(Integer status, long id);
+
 }
