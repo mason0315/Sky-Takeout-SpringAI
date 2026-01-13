@@ -22,4 +22,7 @@ public interface EmployeeService {
 
     void startOrStop(Integer status, long id);
 
+    Employee getById(Long id);
+
+    void update(EmployeeDTO employeeDTO);
 }

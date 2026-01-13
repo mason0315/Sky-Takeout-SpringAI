@@ -17,16 +17,15 @@
     <update id="update" parameterType="Employee">
         update employee
         <set>
-            <!-- 移除每个 if 语句末尾的逗号，由 set 标签自动处理 -->
-            <if test="username != null">username = #{username}</if>
-            <if test="name != null">name = #{name}</if>
-            <if test="phone != null">phone = #{phone}</if>
-            <if test="sex != null">sex = #{sex}</if>
-            <if test="idNumber != null">id_number = #{idNumber}</if>
-            <if test="status != null">status = #{status}</if>
-            <if test="updateTime != null">update_time = #{updateTime}</if>
-            <if test="updateUser != null">update_user = #{updateUser}</if>
-            <if test="password != null">password = #{password}</if>
+            <if test="username != null">username = #{username},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="idNumber != null">id_number = #{idNumber},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+            <if test="password != null">password = #{password},</if>
         </set>
         where id = #{id}
     </update>
