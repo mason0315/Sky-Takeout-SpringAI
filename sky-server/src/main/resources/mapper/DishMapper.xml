@@ -4,4 +4,23 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.sky.mapper.DishMapper">
+    <select id="page" parameterType="com.sky.dto.DishPageQueryDTO" resultType="com.sky.vo.DishVO">
+        select
+        dish.*, category.name as categoryName
+        from dish
+        left join category on dish.category_id = category.id
+        <where>
+            <!-- 核心修复：1. 加dish表别名 2. 条件前加AND 3. test用双引号 -->
+            <if test="name != null and name != ''">
+                AND dish.name like concat('%',#{name},'%')
+            </if>
+            <if test="categoryId != null">
+                AND dish.category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                AND dish.status = #{status}
+            </if>
+        </where>
+        order by dish.create_time desc
+    </select>
 </mapper>
