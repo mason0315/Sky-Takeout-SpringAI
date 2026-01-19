@@ -50,4 +50,15 @@ public class DishController {
         return Result.success(list);
     }
 
+    /**
+     * 根据分类id查询菜品
+     * @param categoryId
+     * @return
+     */
+    @GetMapping("/listByCategoryId")
+    @ApiOperation("根据分类id查询菜品")
+    public Result<List<Dish>> listByCategoryId(Long categoryId){
+        List<Dish> list = dishService.list(categoryId);
+        return Result.success(list);
+    }
 }

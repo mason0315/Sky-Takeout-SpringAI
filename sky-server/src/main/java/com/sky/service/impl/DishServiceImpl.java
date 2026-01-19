@@ -78,45 +78,34 @@ public class DishServiceImpl implements DishService {
         for(Long id : ids){
             Dish dish = dishMapper.getById(id);
             if(dish.getStatus() == StatusConstant.ENABLE){
+                //起售中的菜品不能删除
                 throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
             }
         }
-        //判断菜品是否有关联套餐
+        //判断菜品是否关联了套餐
         List<Long> setmealIds = setmealDishMapper.getSetmealIdsByDishIds(ids);
-        if(setmealIds != null && setmealIds.size() > 0){
+        if(setmealIds != null && !setmealIds.isEmpty()){
+            //抛出异常
             throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
         }
-        //删除菜品
-        for (Long id : ids){
+        //执行删除
+        ids.forEach(id->{
             dishMapper.delete(id);
             dishFlavorsMapper.deleteByDishId(id);
-        }
+        });
     }
 
     /**
-     * 查询回显
-     * @param id
+     * 根据id查询菜品
      */
     @Override
     public DishVO getById(Long id) {
-        Dish dish = dishMapper.getById(id);
-        List<DishFlavor> dishFlavors = dishFlavorsMapper.getByDishId(id);
         DishVO dishVO = new DishVO();
+        Dish dish = dishMapper.getById(id);
         BeanUtils.copyProperties(dish,dishVO);
-        dishVO.setFlavors(dishFlavors);
+        List<DishFlavor> flavors = dishFlavorsMapper.getByDishId(id);
+        dishVO.setFlavors(flavors);
         return dishVO;
-    }
-
-    @Override
-    @Transactional
-    public void startOrStop(Long id) {
-       Dish dish = dishMapper.getById(id);
-      if(dish.getStatus() == StatusConstant.ENABLE){
-          dish.setStatus(StatusConstant.DISABLE);
-      }else{
-          dish.setStatus(StatusConstant.ENABLE);
-      }
-      dishMapper.update(dish);
     }
 
     /**
@@ -136,6 +125,20 @@ public class DishServiceImpl implements DishService {
         });
     }
 
+
+    /**
+     * 起售、停售菜品
+     */
+    @Override
+    public void startOrStop(Long id) {
+        Dish dish = dishMapper.getById(id);
+        if(dish.getStatus() == StatusConstant.DISABLE){
+            dish.setStatus(StatusConstant.ENABLE);
+        }else{
+            dish.setStatus(StatusConstant.DISABLE);
+        }
+        dishMapper.update(dish);
+    }
 
     /**
      * 条件查询菜品和口味
@@ -158,5 +161,19 @@ public class DishServiceImpl implements DishService {
         }
 
         return dishVOList;
+    }
+
+    /**
+     * 根据分类id查询菜品
+     * @param categoryId
+     * @return
+     */
+    @Override
+    public List<Dish> list(Long categoryId) {
+        Dish dish = Dish.builder()
+            .categoryId(categoryId)
+            .status(StatusConstant.ENABLE)
+            .build();
+        return dishMapper.list(dish);
     }
 }
