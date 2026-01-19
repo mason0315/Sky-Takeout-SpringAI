@@ -49,10 +49,13 @@ sky:
     admin-ttl: 720000000000000000
     # 设置前端传递过来的令牌名称
     admin-token-name: token
-
-alioss:
-    endpoint: ${sky.alioss.endpoint}
-    access-key-id: ${sky.alioss.access-key-id}
-    access-key-secret: ${sky.alioss.access-key-secret}
-    bucket-name: ${sky.alioss.bucket-name}
+    # 用户的jwt签名加密时使用的秘钥
+    user-secret-key: itcast
+    # 用户的jwt过期时间
+    user-ttl: 720000000000000000
+    # 用户的前端传递过来的令牌名称
+    user-token-name: authentication
+  wechat:
+    appid: wx6f2606ef83b7a327
+    secret: 54b93c46c1d4023f43d7ec435f829409
 

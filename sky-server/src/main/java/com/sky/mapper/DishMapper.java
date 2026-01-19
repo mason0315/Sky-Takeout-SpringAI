@@ -9,6 +9,8 @@ import com.sky.enumeration.OperationType;
 import com.sky.vo.DishVO;
 import org.apache.ibatis.annotations.*;
 
+import java.util.List;
+
 /**
  * @author xvhaiyang
  * @version 1.0
@@ -50,4 +52,6 @@ public interface DishMapper {
     @Update("update dish set name = #{name}, category_id = #{categoryId}, price = #{price}, status = #{status}, update_time = #{updateTime}, update_user = #{updateUser}, image = #{image}, description = #{description} where id = #{id}")
     @AutoFill(value = OperationType.UPDATE)
     void update(Dish dish);
+
+    List<Dish> list(Dish dish);
 }

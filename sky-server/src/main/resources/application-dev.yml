@@ -11,4 +11,7 @@ sky:
     bucket-name:
     access-key-id:
     secret-key:
+  wechat:
+    appid: wx6f2606ef83b7a327
+    secret:  54b93c46c1d4023f43d7ec435f829409
                 

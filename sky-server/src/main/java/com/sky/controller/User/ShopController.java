@@ -31,6 +31,10 @@ public class ShopController {
     @ApiOperation(value = "获取营业状态")
     public Result<Integer> getStatus(){
         Integer status = (Integer) redisTemplate.opsForValue().get(shopStatus);
+        if(status == null) {
+            // 如果Redis中没有存储状态，默认设置为打烊（0）
+            status = 0;
+        }
         log.info("获取营业状态：{}",status==1?"营业中":"打烊中");
         return Result.success(status);
     }

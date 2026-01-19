@@ -10,9 +10,11 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Set;
 
 /**
  * @author xvhaiyang
@@ -27,6 +29,8 @@ import java.util.List;
 public class DishController {
     @Autowired
     private DishService dishService;
+    @Autowired
+    private RedisTemplate redisTemplate;
 
     /**
      * 新增菜品
@@ -37,6 +41,9 @@ public class DishController {
     @PostMapping
     @ApiOperation("新增菜品")
     public Result Save(@RequestBody DishDTO dishDTO) {
+        String key = "dish_" + dishDTO.getCategoryId();
+        redisTemplate.delete(key);
+        log.info("删除缓存：{}", key);
         log.info("新增菜品：{}", dishDTO);
         dishService.save(dishDTO);
         return Result.success();
@@ -59,6 +66,7 @@ public class DishController {
     @DeleteMapping
     @ApiOperation("批量删除")
     public Result delete(@RequestParam List<Long> ids) {
+        extracted();
         log.info("批量删除：{}", ids);
         dishService.delete(ids);
         return Result.success();
@@ -82,6 +90,8 @@ public class DishController {
     @PostMapping("/status/{status}")
     @ApiOperation("起售停售")
     public Result startOrStop(Long id) {
+        // 删除所有菜品缓存，包括分类缓存
+        extracted();
         log.info("起售停售：{}", id);
         dishService.startOrStop(id);
         return Result.success();
@@ -93,8 +103,16 @@ public class DishController {
     @PutMapping
     @ApiOperation("修改菜品")
     public Result update(@RequestBody DishDTO dishDTO) {
+        // 删除所有菜品缓存，包括分类缓存
+        extracted();
         log.info("修改菜品：{}", dishDTO);
         dishService.update(dishDTO);
         return Result.success();
+    }
+
+    private void extracted() {
+        // 删除所有菜品缓存，包括分类缓存
+        Set keys = redisTemplate.keys("dish_*");
+        redisTemplate.delete(keys);
     }
 }
