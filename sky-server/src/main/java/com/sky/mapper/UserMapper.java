@@ -7,6 +7,8 @@ import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.util.Map;
+
 /**
  * @author xvhaiyang
  * @version 1.0
@@ -22,4 +24,10 @@ public interface UserMapper {
 
     @Insert("insert into user (openid, create_time) values (#{openid}, #{createTime})")
     void insert(User user);
+
+
+    @Select("select count(id) from user where create_time< #{beginTime}")
+    Integer countTotal(Map map);
+    @Select("select count(id) from user where create_time >= #{beginTime} and create_time <= #{endTime}")
+    Integer countNewUser(Map map);
 }
